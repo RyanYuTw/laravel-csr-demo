@@ -12,6 +12,7 @@ use App\Repositories\Eloquent\OrderRepository;
 use App\Repositories\Eloquent\ProductRepository;
 use App\Services\Ai\AiClientInterface;
 use App\Services\Ai\GeminiClient;
+use App\Services\Ai\NvidiaClient;
 use App\Services\Ai\OpenAiClient;
 use Illuminate\Support\ServiceProvider;
 
@@ -33,6 +34,10 @@ class RepositoryServiceProvider extends ServiceProvider
                 'gemini' => new GeminiClient(
                     apiKey: (string) config('services.gemini.key'),
                     model: (string) config('services.gemini.model'),
+                ),
+                'nvidia' => new NvidiaClient(
+                    apiKey: (string) config('services.nvidia.key'),
+                    model: (string) config('services.nvidia.model'),
                 ),
                 default => new OpenAiClient(
                     apiKey: (string) config('services.openai.key'),

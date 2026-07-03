@@ -36,7 +36,7 @@ return [
     ],
 
     'ai' => [
-        'driver' => env('AI_DRIVER', 'openai'), // openai|gemini，可透過 .env 切換供應商
+        'driver' => env('AI_DRIVER', 'openai'), // openai|gemini|nvidia，可透過 .env 切換供應商
     ],
 
     'openai' => [
@@ -47,6 +47,11 @@ return [
     'gemini' => [
         'key' => env('GEMINI_API_KEY'),
         'model' => env('GEMINI_MODEL', 'gemini-1.5-flash'),
+    ],
+
+    'nvidia' => [
+        'key' => env('NVIDIA_API_KEY'),
+        'model' => env('NVIDIA_MODEL', 'meta/llama-3.1-8b-instruct'),
     ],
 
 ];

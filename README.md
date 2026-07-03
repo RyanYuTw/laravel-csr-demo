@@ -15,7 +15,7 @@ app/
 ├── Http/Controllers/Api/   # Auth, Category, Product, Order, A11yReport, Assistant
 ├── Http/Requests/          # FormRequest 驗證 + authorize()
 ├── Http/Resources/         # API 回傳格式
-├── Services/                # 商業邏輯（含 Ai/ 子目錄：OpenAI／Gemini 可切換）
+├── Services/                # 商業邏輯（含 Ai/ 子目錄：OpenAI／Gemini／NVIDIA 可切換）
 ├── Repositories/
 │   ├── Contracts/           # Interface
 │   └── Eloquent/            # 實作
@@ -31,7 +31,7 @@ packages/chialien/a11y-scanner/   # 自訂 Composer package，framework-agnostic
 | 商品／分類 CRUD | PHP/Laravel 電商開發、SQL |
 | 訂單結帳（`OrderService::checkout`） | DB Transaction + `lockForUpdate` 悲觀鎖，防高併發超賣 |
 | 無障礙掃描（`A11yScanService` + `chialien/a11y-scanner`） | 自訂 Package／Library 開發經驗、無障礙（WCAG）掃描實作經驗 |
-| AI 智慧客服（`AssistantService`） | AI API（OpenAI／Gemini）串接，透過 `.env` 的 `AI_DRIVER` 切換 |
+| AI 智慧客服（`AssistantService`） | AI API（OpenAI／Gemini／NVIDIA）串接，透過 `.env` 的 `AI_DRIVER` 切換 |
 | Swagger／OpenAPI 文件 | RESTful API 設計 + OpenAPI 文件撰寫經驗 |
 | Docker + Nginx + MySQL 主從 + Redis | Docker、CI/CD、HA／Load Balancer／Master-Replica 概念 |
 
@@ -65,7 +65,7 @@ php artisan serve
 ```
 
 - API 文件：http://127.0.0.1:8000/api/documentation
-- 若要啟用 AI 客服，於 `.env` 設定 `OPENAI_API_KEY`（或 `AI_DRIVER=gemini` + `GEMINI_API_KEY`）
+- 若要啟用 AI 客服，於 `.env` 設定 `OPENAI_API_KEY`（或 `AI_DRIVER=gemini` + `GEMINI_API_KEY`、`AI_DRIVER=nvidia` + `NVIDIA_API_KEY`）
 
 ## 展示腳本：高併發搶購（防超賣）
 
