@@ -22,9 +22,13 @@ class OrderService
         return $this->orders->paginateForUser($userId, $perPage);
     }
 
-    public function find(int $id): Order
+    public function find(int $userId, int $id): Order
     {
-        return $this->orders->findOrFail($id);
+        $order = $this->orders->findOrFail($id);
+
+        abort_if($order->user_id !== $userId, 404);
+
+        return $order;
     }
 
     /**

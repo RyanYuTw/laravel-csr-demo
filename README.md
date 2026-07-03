@@ -1,8 +1,6 @@
-# 政府無障礙電商暨智慧客服 API Demo
+# 無障礙電商暨智慧客服 API Demo
 
-以 **Laravel 12 Controller-Service-Repository** 架構示範的作品集專案，模擬政府 Portal 無障礙標案 + 電商平台業務場景，同時涵蓋兩份職缺（電商 CRUD ↔ 高併發／HA／AI 串接）技能光譜。
-
-> 面試／作品集展示流程請見 [DEMO.md](DEMO.md)。
+以 **Laravel 12 Controller-Service-Repository** 架構示範的作品集專案，模擬無障礙掃描 + 電商平台業務場景，涵蓋電商 CRUD、高併發／HA、AI 串接等技能光譜。
 
 ## 架構分層
 
@@ -32,7 +30,7 @@ packages/chialien/a11y-scanner/   # 自訂 Composer package，framework-agnostic
 |---|---|
 | 商品／分類 CRUD | PHP/Laravel 電商開發、SQL |
 | 訂單結帳（`OrderService::checkout`） | DB Transaction + `lockForUpdate` 悲觀鎖，防高併發超賣 |
-| 無障礙掃描（`A11yScanService` + `chialien/a11y-scanner`） | 自訂 Package／Library 開發經驗、政府 Portal 無障礙背景 |
+| 無障礙掃描（`A11yScanService` + `chialien/a11y-scanner`） | 自訂 Package／Library 開發經驗、無障礙（WCAG）掃描實作經驗 |
 | AI 智慧客服（`AssistantService`） | AI API（OpenAI／Gemini）串接，透過 `.env` 的 `AI_DRIVER` 切換 |
 | Swagger／OpenAPI 文件 | RESTful API 設計 + OpenAPI 文件撰寫經驗 |
 | Docker + Nginx + MySQL 主從 + Redis | Docker、CI/CD、HA／Load Balancer／Master-Replica 概念 |

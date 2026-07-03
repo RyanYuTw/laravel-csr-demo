@@ -1,5 +1,6 @@
 *.log
 .DS_Store
+/DEMO.md
 .env
 .env.backup
 .env.production

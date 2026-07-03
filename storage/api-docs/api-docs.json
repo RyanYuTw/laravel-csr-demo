@@ -1,7 +1,7 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "政府無障礙電商暨智慧客服 API",
+        "title": "無障礙電商暨智慧客服 API",
         "description": "示範 Laravel Controller-Service-Repository 架構的 Demo 系統",
         "version": "1.0.0"
     },
@@ -28,7 +28,7 @@
                 "tags": [
                     "Accessibility"
                 ],
-                "summary": "對指定網址進行無障礙（WCAG）靜態掃描，呼應政府 Portal 無障礙需求",
+                "summary": "對指定網址進行無障礙（WCAG）靜態掃描",
                 "operationId": "6b6432fc76e9452a90fa0af082fadf01",
                 "responses": {
                     "201": {

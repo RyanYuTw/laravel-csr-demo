@@ -29,15 +29,15 @@ class A11yReportController extends Controller
     #[OA\Get(path: '/api/a11y-reports/{id}', tags: ['Accessibility'], summary: '掃描報告詳細', security: [['sanctum' => []]], responses: [
         new OA\Response(response: 200, description: 'OK'),
     ])]
-    public function show(int $id): A11yReportResource
+    public function show(Request $request, int $id): A11yReportResource
     {
-        return new A11yReportResource($this->service->find($id));
+        return new A11yReportResource($this->service->find($request->user()->id, $id));
     }
 
     #[OA\Post(
         path: '/api/a11y-reports',
         tags: ['Accessibility'],
-        summary: '對指定網址進行無障礙（WCAG）靜態掃描，呼應政府 Portal 無障礙需求',
+        summary: '對指定網址進行無障礙（WCAG）靜態掃描',
         security: [['sanctum' => []]],
         responses: [
             new OA\Response(response: 201, description: 'Created'),

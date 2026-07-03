@@ -30,9 +30,9 @@ class OrderController extends Controller
     #[OA\Get(path: '/api/orders/{id}', tags: ['Orders'], summary: '訂單詳細', security: [['sanctum' => []]], responses: [
         new OA\Response(response: 200, description: 'OK'),
     ])]
-    public function show(int $id): OrderResource
+    public function show(Request $request, int $id): OrderResource
     {
-        return new OrderResource($this->service->find($id));
+        return new OrderResource($this->service->find($request->user()->id, $id));
     }
 
     #[OA\Post(
