@@ -1,0 +1,91 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: mysql-primary
+      DB_DATABASE: laravel_csr_demo
+      DB_USERNAME: laravel
+      DB_PASSWORD: laravel_password
+      REDIS_HOST: redis
+    depends_on:
+      - mysql-primary
+      - redis
+    networks: [app-network]
+
+  queue:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    command: php artisan queue:work --tries=3 --sleep=1
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: mysql-primary
+      DB_DATABASE: laravel_csr_demo
+      DB_USERNAME: laravel
+      DB_PASSWORD: laravel_password
+      REDIS_HOST: redis
+    depends_on:
+      - mysql-primary
+      - redis
+    networks: [app-network]
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks: [app-network]
+
+  # 主庫（Master）：對應職缺要求的 High Availability / Master-Replica 架構
+  mysql-primary:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root_password
+      MARIADB_DATABASE: laravel_csr_demo
+      MARIADB_USER: laravel
+      MARIADB_PASSWORD: laravel_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_primary_data:/var/lib/mysql
+      - ./docker/mysql/primary.cnf:/etc/mysql/conf.d/primary.cnf
+      - ./docker/mysql/primary-init.sql:/docker-entrypoint-initdb.d/primary-init.sql
+    networks: [app-network]
+
+  # 從庫（Replica）：唯讀，分擔查詢流量、示範故障切換（Failover）情境
+  mysql-replica:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root_password
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "0"
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_replica_data:/var/lib/mysql
+      - ./docker/mysql/replica.cnf:/etc/mysql/conf.d/replica.cnf
+    depends_on:
+      - mysql-primary
+    networks: [app-network]
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks: [app-network]
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mysql_primary_data:
+  mysql_replica_data:

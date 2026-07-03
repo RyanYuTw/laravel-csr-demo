@@ -1,0 +1,7 @@
+[mysqld]
+server-id=1
+log-bin=mysql-bin
+binlog-format=ROW
+binlog-do-db=laravel_csr_demo
+gtid-mode=ON
+enforce-gtid-consistency=ON

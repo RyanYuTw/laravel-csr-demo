@@ -1,0 +1,15 @@
+{
+    "name": "chialien/a11y-scanner",
+    "description": "輕量無障礙（WCAG 基本規則）靜態掃描器，framework-agnostic，僅依賴 ext-dom。",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-dom": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "ChiaLien\\A11yScanner\\": "src/"
+        }
+    }
+}
